@@ -23,7 +23,7 @@ public class DriveTest extends TeamOpMode {
         ElapsedTime elapsedTime = new ElapsedTime();
 
         while(opModeIsActive()){
-            schedule(pedroDriveTrain.driveWithPedro(gamepad1, elapsedTime));
+            schedule(pedroDriveTrain.drive(gamepad1));
 
             driveTrain.updateTelemetry(telemetry);
             new DashboardCanvas()

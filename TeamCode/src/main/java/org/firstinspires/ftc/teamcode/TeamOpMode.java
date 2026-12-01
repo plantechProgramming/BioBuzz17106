@@ -21,7 +21,7 @@ public abstract class TeamOpMode extends LinearOpMode {
 //        components.initShooter();
         components.initDashboard();
         components.initLL();
-        components.initLogiCam();
+//        components.initLogiCam();
     }
 
     private void initThings(){ // random things that need to be initialized here

@@ -17,8 +17,7 @@ public class PedroDriveTrain {
     public PedroDriveTrain(Follower follower){
         this.follower = follower;
     }
-    public Command driveWithPedro(Gamepad gamepad1, ElapsedTime elapsedTime){
-        if(elapsedTime.milliseconds() >= 200){
+    public Command drive(Gamepad gamepad1){
             DrivePowers powers = ManualDrive.fieldCentric(
                     -gamepad1.left_stick_y,
                     -gamepad1.left_stick_x,
@@ -26,15 +25,6 @@ public class PedroDriveTrain {
                     follower.pose().heading()
             );
             return instant(() -> ManualDrive.driveOrHold(follower, powers));
-        }
-        else {
-            return instant(() -> follower.manual(
-                    -gamepad1.left_stick_y,
-                    -gamepad1.left_stick_x,
-                    -gamepad1.right_stick_x
-            ));
-
-        }
     }
 
     boolean stopAutoMove = false;

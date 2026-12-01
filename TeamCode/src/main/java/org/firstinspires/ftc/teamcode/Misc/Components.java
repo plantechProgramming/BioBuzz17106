@@ -64,7 +64,7 @@ public class Components {
     }
 
     public void initLL() {
-        ll = hardwareMap.get(Limelight3A.class, "LimeLight");
+        ll = hardwareMap.get(Limelight3A.class, "Limelight");
         ll.setPollRateHz(100); // This sets how often we ask Limelight for data (100 times per second)
         ll.pipelineSwitch(2);
     }
