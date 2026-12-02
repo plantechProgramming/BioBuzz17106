@@ -1,6 +1,14 @@
 package org.firstinspires.ftc.teamcode.Misc.Utils;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+
 public class AngleFunctions {
+    public static double ftcToPedro(double ftcAngle){
+        return Math.toDegrees(PoseFunctions.pose2DToPose(
+                new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, ftcAngle)).heading());
+    }
 
     public static double convertToWrapAroundAngle(double angle){
         if (angle < -180){

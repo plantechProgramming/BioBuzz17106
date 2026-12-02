@@ -21,17 +21,20 @@ public class PoseFunctions {
     }
 
     public static final double LEN_FIELD = 360.172; // in cm
-    public static final double GOAL_HEADING_BLUE = -126;
-    public static final double GOAL_HEADING_RED = 126;
 
-    public static Pose2D getGoal(){ // in official ftc cords
-        final double Y_GOAL_OFFSET = 16;
-        final double X_GOAL_OFFSET = 5;
+    public Pose2D getGoal(){ // in official ftc cords
+        final Pose2D GOAL_POSE_POSITIVE_Y_X = new Pose2D(DistanceUnit.CM,38,30,AngleUnit.DEGREES,0);
         if(Alliance.get() == Alliance.RED){
-            return new Pose2D(DistanceUnit.CM,-LEN_FIELD/2+X_GOAL_OFFSET, LEN_FIELD/2-Y_GOAL_OFFSET,AngleUnit.DEGREES,GOAL_HEADING_RED);
+            if(robotPose.xFTC() > 0)
+                return mirrorY(GOAL_POSE_POSITIVE_Y_X);
+            else
+                return mirrorX(mirrorY(GOAL_POSE_POSITIVE_Y_X));
         }
         else{
-            return new Pose2D(DistanceUnit.CM,-LEN_FIELD/2+X_GOAL_OFFSET, -LEN_FIELD/2+Y_GOAL_OFFSET,AngleUnit.DEGREES,GOAL_HEADING_BLUE);
+            if(robotPose.xFTC() > 0)
+                return GOAL_POSE_POSITIVE_Y_X;
+            else
+                return mirrorX(GOAL_POSE_POSITIVE_Y_X);
         }
     }
 
@@ -39,16 +42,13 @@ public class PoseFunctions {
         final double Y_TAG_OFFSET = 30;
         final double X_TAG_OFFSET = 35;
         if(Alliance.get() == Alliance.RED){
-            return new Pose2D(DistanceUnit.CM,-LEN_FIELD/2+ X_TAG_OFFSET, LEN_FIELD/2- Y_TAG_OFFSET,AngleUnit.DEGREES,GOAL_HEADING_RED);
+            return new Pose2D(DistanceUnit.CM,-LEN_FIELD/2+ X_TAG_OFFSET, LEN_FIELD/2- Y_TAG_OFFSET,AngleUnit.DEGREES,0);
         }
         else{
-            return new Pose2D(DistanceUnit.CM,-LEN_FIELD/2+ X_TAG_OFFSET, -LEN_FIELD/2+ Y_TAG_OFFSET,AngleUnit.DEGREES,GOAL_HEADING_BLUE);
+            return new Pose2D(DistanceUnit.CM,-LEN_FIELD/2+ X_TAG_OFFSET, -LEN_FIELD/2+ Y_TAG_OFFSET,AngleUnit.DEGREES,0);
         }
     }
 
-    public boolean isFar(){
-        return robotPose.xFTC() > 60;
-    }
     public Pair<Double, Double> getXYDiffToPoint(Pose2D point){
         double pointX = point.getX(DistanceUnit.CM);
         double pointY = point.getY(DistanceUnit.CM);
@@ -123,6 +123,12 @@ public class PoseFunctions {
 
         return new Pose(yFtcInches + 72, 72 - xFtcInches,
                 headingFtcRad - Math.PI / 2); // pedro automatically normalises the heading to be between 0 - 2*Pi
+    }
+    public static Pose2D mirrorX(Pose2D p){
+        return new Pose2D(DistanceUnit.CM, -p.getX(DistanceUnit.CM), p.getY(DistanceUnit.CM), AngleUnit.DEGREES, p.getHeading(AngleUnit.DEGREES));
+    }
+    public static Pose2D mirrorY(Pose2D p){
+        return new Pose2D(DistanceUnit.CM, p.getX(DistanceUnit.CM), -p.getY(DistanceUnit.CM), AngleUnit.DEGREES, p.getHeading(AngleUnit.DEGREES));
     }
 
     public void updateTelemetry(Telemetry telemetry){

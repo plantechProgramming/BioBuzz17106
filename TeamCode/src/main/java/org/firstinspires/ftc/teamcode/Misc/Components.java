@@ -3,25 +3,28 @@ package org.firstinspires.ftc.teamcode.Misc;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraName;
+import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 public class Components {
     HardwareMap hardwareMap;
 
     public CRServo SL,SR;
     public DcMotorEx FL, FR, BL, BR; //odometry is for testing purposes
-    public DcMotorEx inBetweenMotor, shootMotor, shootMotorOp,intakeMotor; //odometry is for testing purposes
+    public DcMotorEx inBetweenMotor, nectarShooter, pollenShooter,intakeMotor; //odometry is for testing purposes
     public Telemetry dashboardTelemetry;
     public Limelight3A ll;
     public CameraName logiCam;
     public FtcDashboard dashboard;
 
     public RobotPose robotPose;
+    public Shooter shooter;
     public Components(HardwareMap hardwareMap){
         this.hardwareMap = hardwareMap;
     }
@@ -48,13 +51,14 @@ public class Components {
     }
     
     public void initShooter(){
-        shootMotorOp = hardwareMap.get(DcMotorEx.class, "ShooterFar");
-        shootMotorOp.setDirection(DcMotorSimple.Direction.FORWARD);
-        shootMotorOp.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+        pollenShooter = hardwareMap.get(DcMotorEx.class, "pollenShooter");
+        pollenShooter.setDirection(DcMotorSimple.Direction.FORWARD);
+        pollenShooter.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
 
-        shootMotor = hardwareMap.get(DcMotorEx.class, "ShooterClose");
-        shootMotor.setDirection(DcMotorSimple.Direction.FORWARD);
-        shootMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+        nectarShooter = hardwareMap.get(DcMotorEx.class, "nectarShooter");
+        nectarShooter.setDirection(DcMotorSimple.Direction.FORWARD);
+        nectarShooter.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+        shooter = new Shooter(this);
     }
 
     

@@ -13,7 +13,6 @@ import org.firstinspires.ftc.vision.VisionPortal;
  * FILE IS NOT USED. here for "what if we need it for some reason in comp"
  * reasons. old logitech cam.
  */
-@Config
 @TeleOp(group = "teleop tests")
 public class aprilTagLogiCamTest extends TeamOpMode {
     AprilTagLocalization tagLocalization = new AprilTagLocalization(telemetry, follower, components);

@@ -16,7 +16,6 @@ public class testSubsystems extends TeamOpMode {
 
     public Command autoRoutine(){
         return sequential(
-            command.shooter.setPowerAsCommand(0.1)
         );
     }
 

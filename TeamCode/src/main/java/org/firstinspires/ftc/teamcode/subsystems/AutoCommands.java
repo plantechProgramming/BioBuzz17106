@@ -24,15 +24,12 @@ public class AutoCommands{
     Limelight limelight;
 
     public AutoCommands(Follower follower, Components components) {
-//        shooter = new Shooter();
-//        intake = new Intake();
-//        inBetween = new InBetween();
+        this(components);
         this.follower = follower;
-        limelight = new Limelight(components);
     }
 
     public AutoCommands(Components components){
-//        shooter = new Shooter();
+        shooter = components.shooter;
 //        intake = new Intake();
 //        inBetween = new InBetween();
         limelight = new Limelight(components);
@@ -153,7 +150,6 @@ public class AutoCommands{
             delay = 1200;
         }
         return sequential(
-                shooter.naiveShooter(far),
                 waitMs(delay)
 //                intake.take(),
 //                inBetween.inBetweenInPart()

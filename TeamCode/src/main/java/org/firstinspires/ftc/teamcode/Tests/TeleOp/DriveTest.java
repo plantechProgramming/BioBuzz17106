@@ -7,6 +7,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.Misc.Utils.Alliance;
 import org.firstinspires.ftc.teamcode.Misc.Utils.DashboardCanvas;
 import org.firstinspires.ftc.teamcode.TeamOpMode;
 import org.firstinspires.ftc.teamcode.subsystems.DriveTrain;
@@ -17,15 +18,15 @@ public class DriveTest extends TeamOpMode {
 
     @Override
     protected void run() {
+        Alliance.set(Alliance.BLUE);
         follower.setPose(new Pose(72, 72, Math.toRadians(0)));
         DriveTrain driveTrain = new DriveTrain(components);
         PedroDriveTrain pedroDriveTrain = new PedroDriveTrain(follower);
-        ElapsedTime elapsedTime = new ElapsedTime();
 
         while(opModeIsActive()){
-            schedule(pedroDriveTrain.drive(gamepad1));
-
+            pedroDriveTrain.drive(gamepad1);
             driveTrain.updateTelemetry(telemetry);
+            pedroDriveTrain.updateTelemetry(telemetry);
             new DashboardCanvas()
                     .addRobotAsCircle(robotPose.ftc())
                     .draw();

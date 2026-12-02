@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.groups.Groups.parallel;
 
 import com.acmerobotics.dashboard.config.Config;
@@ -66,6 +67,12 @@ public class DriveTrain {
         BR.setPower(0);
         BL.setPower(0);
     }
+    public void forward(){
+        FL.setPower(1);
+        FR.setPower(1);
+        BR.setPower(1);
+        BL.setPower(1);
+    }
     double turnPow = 0;
     public Command turnToAngle(double wantedDeg, double curDeg) {
 
@@ -83,10 +90,10 @@ public class DriveTrain {
 
     public Command setPower(double FLPow, double BLPow, double FRPow, double BRPow){
         return parallel(
-                Commands.instant(()->FL.setPower(FLPow)),
-                Commands.instant(()->BL.setPower(BLPow)),
-                Commands.instant(()->FR.setPower(FRPow)),
-                Commands.instant(()->BR.setPower(BRPow))
+                instant(()->FL.setPower(FLPow)),
+                instant(()->BL.setPower(BLPow)),
+                instant(()->FR.setPower(FRPow)),
+                instant(()->BR.setPower(BRPow))
         );
     }
     public Command turnWithPow(double pow){

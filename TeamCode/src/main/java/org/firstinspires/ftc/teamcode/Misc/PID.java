@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.Misc;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Misc.Utils.AngleFunctions;
-
+@Deprecated
 public class PID {
     private static final ElapsedTime timer = new ElapsedTime();
     private double kP = 0;

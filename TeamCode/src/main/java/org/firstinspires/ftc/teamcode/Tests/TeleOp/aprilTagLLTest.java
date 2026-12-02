@@ -15,7 +15,6 @@ import org.firstinspires.ftc.teamcode.Misc.pedro.Constants;
 import org.firstinspires.ftc.teamcode.TeamOpMode;
 import org.firstinspires.ftc.teamcode.subsystems.Camera.Limelight;
 
-@Config
 @TeleOp(group = "teleop tests")
 public class aprilTagLLTest extends TeamOpMode {
     @Override

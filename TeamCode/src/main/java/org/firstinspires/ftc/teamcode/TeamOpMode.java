@@ -18,7 +18,7 @@ public abstract class TeamOpMode extends LinearOpMode {
         components.initDriveTrain();
 //        components.initIntake();
 //        components.initInBetween();
-//        components.initShooter();
+        components.initShooter();
         components.initDashboard();
         components.initLL();
 //        components.initLogiCam();
