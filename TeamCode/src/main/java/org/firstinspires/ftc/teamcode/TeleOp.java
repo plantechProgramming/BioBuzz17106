@@ -14,6 +14,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Misc.Components;
+import org.firstinspires.ftc.teamcode.Misc.DataSaving;
 import org.firstinspires.ftc.teamcode.Misc.Utils.Alliance;
 import org.firstinspires.ftc.teamcode.Misc.Utils.DashboardCanvas;
 import org.firstinspires.ftc.teamcode.Misc.Utils.PoseFunctions;
@@ -27,8 +28,7 @@ public class TeleOp extends TeamOpMode {
 
     @Override
     protected void run() {
-        Alliance.set(Alliance.RED);
-        follower.setPose(new Pose(70.75, 70.75, Math.toRadians(0)));
+        follower.setPose(DataSaving.getEndPos());
         follower.update();
         DriveTrain drivetrain = new DriveTrain(components);
         PedroDriveTrain pedroDriveTrain = new PedroDriveTrain(follower, components);
@@ -46,7 +46,6 @@ public class TeleOp extends TeamOpMode {
             telemetry.update();
             schedule(commands.periodic());
             components.poseFuncs.updateGoal();
-            System.out.println("goal pose " + components.poseFuncs.goalPose);
             Scheduler.execute();
             follower.update();
         }
