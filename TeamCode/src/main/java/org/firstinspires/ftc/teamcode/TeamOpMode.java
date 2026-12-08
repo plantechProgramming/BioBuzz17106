@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Misc.Components;
 import org.firstinspires.ftc.teamcode.Misc.RobotPose;
+import org.firstinspires.ftc.teamcode.Misc.Utils.PoseFunctions;
 import org.firstinspires.ftc.teamcode.Misc.pedro.Constants;
 
 
@@ -31,6 +32,7 @@ public abstract class TeamOpMode extends LinearOpMode {
         follower.update();
         components.robotPose = new RobotPose(follower);
         this.robotPose = components.robotPose;
+        components.poseFuncs = new PoseFunctions(robotPose);
     }
     @Override
     public void runOpMode() throws InterruptedException  {

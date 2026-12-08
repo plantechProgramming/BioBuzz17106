@@ -11,28 +11,30 @@ import org.firstinspires.ftc.teamcode.Misc.Utils.TelemetryUtils;
 import org.firstinspires.ftc.teamcode.TeamOpMode;
 import org.firstinspires.ftc.teamcode.auto.autos.paths.Paths;
 import org.firstinspires.ftc.teamcode.subsystems.AutoCommands;
+import org.firstinspires.ftc.teamcode.subsystems.PedroDriveTrain;
 
 public abstract class TeamAuto extends TeamOpMode {
     protected AutoCommands command;
     protected Paths path;
-//    protected Boolean isFar;
+    protected PedroDriveTrain pedroDriveTrain;
+    protected boolean flowerStart;
 
     @Override
     public void run(){
         Scheduler.reset();
         path = new Paths();
-        follower.setPose(new Pose(70.75, 70.75, Math.toRadians(-90)));
-//        if(isFar){
-////            follower.setPose(path.points.get("startFar"));
-//        }
-//        else{
-////            follower.setPose(path.points.get("start"));
-//        }
+        if(flowerStart){
+            follower.setPose(path.points.get("flower start"));
+        }
+        else{
+            follower.setPose(path.points.get("start"));
+        }
         follower.update();
+        pedroDriveTrain = new PedroDriveTrain(follower, components);
         command = new AutoCommands(follower, components);
         schedule(autoRoutine());
         while (opModeIsActive()) {
-            TelemetryUtils.updateCertainTelemetries(telemetry, follower);
+            TelemetryUtils.updateCertainTelemetries(telemetry, pedroDriveTrain);
             DataSaving.setEndPos(follower.pose());
 //            schedule(command.periodic());
 

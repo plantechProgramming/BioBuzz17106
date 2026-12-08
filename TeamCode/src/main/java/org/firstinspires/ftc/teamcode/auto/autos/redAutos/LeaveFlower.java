@@ -1,4 +1,5 @@
-package org.firstinspires.ftc.teamcode.auto.autos.blueAutos; // make sure this aligns with class location
+package org.firstinspires.ftc.teamcode.auto.autos.redAutos;
+
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -8,19 +9,18 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.Misc.Utils.Alliance;
 import org.firstinspires.ftc.teamcode.auto.TeamAuto;
 
-@Autonomous(name = "Full Far Blue leave", group = "Blue")
-public class AutoFullFarLeave extends TeamAuto {
-
+@Autonomous(name = "\uD83D\uDFE5 \uD83C\uDF38 leave", group = "Red")
+public class LeaveFlower extends TeamAuto {
     @Override
     public void postInit() {
-        Alliance.set(Alliance.BLUE);
-//        isFar = true;
+        Alliance.set(Alliance.RED);
+        flowerStart = true;
     }
 
     @Override
     public Command autoRoutine() {
         return sequential(
-
+            follow(follower, path.get("flower start to park"))
         );
     }
 }

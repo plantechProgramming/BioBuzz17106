@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraName;
+import org.firstinspires.ftc.teamcode.Misc.Utils.PoseFunctions;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 public class Components {
@@ -25,6 +26,7 @@ public class Components {
 
     public RobotPose robotPose;
     public Shooter shooter;
+    public PoseFunctions poseFuncs;
     public Components(HardwareMap hardwareMap){
         this.hardwareMap = hardwareMap;
     }

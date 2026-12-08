@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import static com.pedropathing.ivy.commands.Commands.infinite;
+import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.lazy;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.parallel;
@@ -9,6 +10,8 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.ivy.commands.Commands;
 import com.pedropathing.paths.Path;
 
 import org.firstinspires.ftc.teamcode.Misc.Components;
@@ -22,10 +25,12 @@ public class AutoCommands{
     public InBetween inBetween;
     Follower follower;
     Limelight limelight;
+    PoseFunctions poseFuncs;
 
     public AutoCommands(Follower follower, Components components) {
         this(components);
         this.follower = follower;
+        poseFuncs = components.poseFuncs;
     }
 
     public AutoCommands(Components components){
@@ -36,7 +41,9 @@ public class AutoCommands{
     }
 
     public Command periodic(){
-        return parallel(shooter.periodic());
+        return sequential(
+                shooter.periodic()
+        );
     }
 
 //    private Command goToBlob(){

@@ -59,8 +59,6 @@ public class Shooter {
         double wantedVel = wantedPow*MAX_RPM;
         double outputNectar = controllerNectar.calculate(wantedVel, currNectarVel);
         double outputPollen = controllerPollen.calculate(wantedVel, currPollenVel);
-        System.out.println("output nectar: " + outputNectar);
-        System.out.println("output pollen: " + outputPollen);
         return setPower(outputNectar, nectarShooter)
                 .with(setPower(outputPollen, pollenShooter));
     }

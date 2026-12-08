@@ -13,13 +13,11 @@ public class TelemetryUtils {
         telemetry.addLine(dashes + title + dashes);
     }
 
-    public static void updateCertainTelemetries(Telemetry telemetry, Follower follower)
-    {
-        PedroDriveTrain pedroDriveTrain = new PedroDriveTrain(follower);
+    public static void updateCertainTelemetries(Telemetry telemetry, PedroDriveTrain pedroDriveTrain){
         pedroDriveTrain.updateTelemetry(telemetry);
     }
-    public static void updateCertainTelemetries(Telemetry telemetry, Follower follower, Shooter shooter){
-        updateCertainTelemetries(telemetry, follower);
+    public static void updateCertainTelemetries(Telemetry telemetry, Shooter shooter, PedroDriveTrain pedroDriveTrain){
+        updateCertainTelemetries(telemetry, pedroDriveTrain);
         shooter.updateTelemetry(telemetry);
     }
     public static void updateCertainTelemetries(Telemetry telemetry, DriveTrain drivetrain, Shooter shooter, PoseFunctions poseFunctions){
@@ -28,8 +26,8 @@ public class TelemetryUtils {
         poseFunctions.updateTelemetry(telemetry);
     }
 
-    public static void updateCertainTelemetries(Telemetry telemetry, DriveTrain drivetrain, Shooter shooter, PoseFunctions poseFunctions, Follower follower){
+    public static void updateCertainTelemetries(Telemetry telemetry, DriveTrain drivetrain, Shooter shooter, PoseFunctions poseFunctions, PedroDriveTrain pedroDriveTrain){
         updateCertainTelemetries(telemetry, drivetrain, shooter, poseFunctions);
-        updateCertainTelemetries(telemetry, follower);
+        updateCertainTelemetries(telemetry, pedroDriveTrain);
     }
 }

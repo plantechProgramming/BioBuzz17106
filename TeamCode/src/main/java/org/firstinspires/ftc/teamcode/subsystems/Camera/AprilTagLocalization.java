@@ -140,8 +140,8 @@ public class AprilTagLocalization {
         double yaw = tag.ftcPose.yaw;
         lowPass.update(yaw);
         filteredYaw = lowPass.get();
-
-        Pose2D goal = PoseFunctions.getGoal();
+        PoseFunctions poseFunctions = new PoseFunctions(new RobotPose(follower));
+        Pose2D goal = poseFunctions.goalPose;
         double heading = goal.getHeading(AngleUnit.DEGREES) - filteredYaw;
         if (heading < -180) {
             return heading + 360;

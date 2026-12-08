@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.auto.autos.paths;
 
+import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
 
 import android.util.Pair;
@@ -21,15 +22,14 @@ public class Paths {
     private Map<String, Path> paths = new HashMap<>();
 
     public Paths(){
-        if(Alliance.get() == Alliance.RED) {
-            points.poseFactory = points.poseFactory.mirrorX(
-                    (DistanceUnit.INCH.fromCm(PoseFunctions.LEN_FIELD))/2); // mirror to the points to the red side
-        }
+        if(Alliance.get() == Alliance.BLUE)
+            points.poseFactory = PoseFunctions.mirrorPoseFactoryToOtherAlliance(points.poseFactory);
         points.setPoints();
         setPaths();
     }
     private void setPaths(){
-//        paths.put("start to score", line(points.get("start"), points.get("score")));
+        paths.put("start to park", curve(points.get("start"), points.get("control for garden park"), points.get("garden side park")).linear(points.get("start"), points.get("garden side park")));
+        paths.put("flower start to park", curve(points.get("flower start"), points.get("control for park"), points.get("park")).linear(points.get("flower start"), points.get("park")));
     }
 
     public Path get(String pathName){

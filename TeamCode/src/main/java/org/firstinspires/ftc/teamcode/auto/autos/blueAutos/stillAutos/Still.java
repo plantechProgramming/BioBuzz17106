@@ -1,27 +1,27 @@
 package org.firstinspires.ftc.teamcode.auto.autos.blueAutos.stillAutos;
 
+import static com.pedropathing.ivy.commands.Commands.instant;
+
+import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
-import org.firstinspires.ftc.teamcode.Misc.DataSaving;
 import org.firstinspires.ftc.teamcode.Misc.Utils.Alliance;
 import org.firstinspires.ftc.teamcode.TeamOpMode;
+import org.firstinspires.ftc.teamcode.auto.TeamAuto;
 import org.firstinspires.ftc.teamcode.auto.autos.paths.Paths;
 
 
-@Autonomous(name = "still Close Blue", group = "still")
-public class CloseStillAuto extends TeamOpMode {
+@Autonomous(name = "\uD83D\uDFE6 still", group = "still")
+public class Still extends TeamAuto {
 
     @Override
     public void postInit(){
         Alliance.set(Alliance.BLUE);
-    }
-    @Override
-    protected void run() {
+        flowerStart = false;
     }
 
     @Override
-    protected void end() {
-        Paths paths = new Paths();
-//        DataSaving.setEndPos(paths.points.get("start"));
+    public Command autoRoutine() {
+        return instant(() -> {});
     }
 }

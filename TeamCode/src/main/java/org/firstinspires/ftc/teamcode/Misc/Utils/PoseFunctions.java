@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.Misc.Utils;
 
 import android.util.Pair;
 
+import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.pedropathing.utils.Angle;
 
@@ -21,20 +22,21 @@ public class PoseFunctions {
     }
 
     public static final double LEN_FIELD = 360.172; // in cm
-
-    public Pose2D getGoal(){ // in official ftc cords
-        final Pose2D GOAL_POSE_POSITIVE_Y_X = new Pose2D(DistanceUnit.CM,38,30,AngleUnit.DEGREES,0);
+    public Pose2D goalPose = new Pose2D(DistanceUnit.CM,0,0,AngleUnit.DEGREES,0);
+    public void updateGoal(){ // in official ftc cords
+        System.out.println("updating goal");
+        final Pose2D GOAL_POSE_POSITIVE_Y_X = new Pose2D(DistanceUnit.CM,38.5,34,AngleUnit.DEGREES,0);
         if(Alliance.get() == Alliance.RED){
             if(robotPose.xFTC() > 0)
-                return mirrorY(GOAL_POSE_POSITIVE_Y_X);
+                goalPose = mirrorY(GOAL_POSE_POSITIVE_Y_X);
             else
-                return mirrorX(mirrorY(GOAL_POSE_POSITIVE_Y_X));
+                goalPose = mirrorX(mirrorY(GOAL_POSE_POSITIVE_Y_X));
         }
         else{
             if(robotPose.xFTC() > 0)
-                return GOAL_POSE_POSITIVE_Y_X;
+                goalPose = GOAL_POSE_POSITIVE_Y_X;
             else
-                return mirrorX(GOAL_POSE_POSITIVE_Y_X);
+                goalPose = mirrorX(GOAL_POSE_POSITIVE_Y_X);
         }
     }
 
@@ -54,15 +56,8 @@ public class PoseFunctions {
         double pointY = point.getY(DistanceUnit.CM);
         return new Pair<>(pointX-robotPose.xFTC(), pointY-robotPose.yFTC());
     }
-    public double getPointToGoalAngle(Pose2D point1){
-        double x1 = point1.getX(DistanceUnit.CM);
-        double y1 = point1.getY(DistanceUnit.CM);
-        double goalX = getGoal().getX(DistanceUnit.CM);
-        double goalY = getGoal().getY(DistanceUnit.CM);
-        return Math.toDegrees(Math.atan2(goalY-y1,goalX-x1));
-    }
     public Pair<Double,Double> getXYdistToGoal(){
-        return getXYDiffToPoint(getGoal());
+        return getXYDiffToPoint(goalPose);
     }
     public double getDistFromPoint(Pose2D point){
         return Math.hypot(getXYDiffToPoint(point).first, getXYDiffToPoint(point).second);
@@ -135,7 +130,13 @@ public class PoseFunctions {
         TelemetryUtils.addTitle(telemetry, "starting pose functions telemetry");
         telemetry.addData("dis to goal", getDistFromGoal());
         telemetry.addData("angle to goal", getAngleFromGoal());
+        telemetry.addData("goal pose ftc", goalPose);
         TelemetryUtils.addTitle(telemetry, "ending pose functions telemetry");
+    }
+    public static PoseFactory mirrorPoseFactoryToOtherAlliance(PoseFactory poseFactory){
+        double halfFieldInch = DistanceUnit.INCH.fromCm(PoseFunctions.LEN_FIELD)/2;
+        poseFactory = poseFactory.mirrorX(halfFieldInch);
+        return poseFactory.mirrorY(halfFieldInch);
     }
 }
 

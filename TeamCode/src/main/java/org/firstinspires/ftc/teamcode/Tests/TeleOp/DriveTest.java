@@ -21,7 +21,7 @@ public class DriveTest extends TeamOpMode {
         Alliance.set(Alliance.BLUE);
         follower.setPose(new Pose(72, 72, Math.toRadians(0)));
         DriveTrain driveTrain = new DriveTrain(components);
-        PedroDriveTrain pedroDriveTrain = new PedroDriveTrain(follower);
+        PedroDriveTrain pedroDriveTrain = new PedroDriveTrain(follower, components);
 
         while(opModeIsActive()){
             pedroDriveTrain.drive(gamepad1);
