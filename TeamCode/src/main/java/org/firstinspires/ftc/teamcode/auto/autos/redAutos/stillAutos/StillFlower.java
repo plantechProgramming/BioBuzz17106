@@ -11,11 +11,10 @@ import org.firstinspires.ftc.teamcode.auto.TeamAuto;
 import org.firstinspires.ftc.teamcode.auto.autos.paths.Paths;
 
 
-@Autonomous(name = "\uD83D\uDFE5 \uD83C\uDF38 still", group = "still")
+@Autonomous(name = "\uD83C\uDF38 still", group = "still")
 public class StillFlower extends TeamAuto {
     @Override
     public void postInit(){
-        Alliance.set(Alliance.RED);
         flowerStart = true;
     }
 

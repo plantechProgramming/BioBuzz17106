@@ -24,7 +24,7 @@ public class DriveTest extends TeamOpMode {
         PedroDriveTrain pedroDriveTrain = new PedroDriveTrain(follower, components);
 
         while(opModeIsActive()){
-            pedroDriveTrain.drive(gamepad1);
+            driveTrain.forward();
             driveTrain.updateTelemetry(telemetry);
             pedroDriveTrain.updateTelemetry(telemetry);
             new DashboardCanvas()

@@ -36,5 +36,7 @@ dependencies {
 
     // homeostasis (control lib)
     implementation 'com.github.Thermal-Equilibrium:homeostasis-FTC:1.0.8'
+
+    implementation 'com.skeletonarmyftc.marrow:core:1.2.5'
 }
 

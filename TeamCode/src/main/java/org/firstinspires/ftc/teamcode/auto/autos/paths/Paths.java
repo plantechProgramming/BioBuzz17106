@@ -22,10 +22,10 @@ public class Paths {
     private Map<String, Path> paths = new HashMap<>();
 
     public Paths(){
-        if(Alliance.get() == Alliance.BLUE)
-            points.poseFactory = PoseFunctions.mirrorPoseFactoryToOtherAlliance(points.poseFactory);
-        points.setPoints();
-        setPaths();
+      if(Alliance.get() == Alliance.BLUE)
+    points.poseFactory = PoseFunctions.mirrorPoseFactoryToOtherAlliance(points.poseFactory);
+    points.setPoints();
+    setPaths();
     }
     private void setPaths(){
         paths.put("start to park", curve(points.get("start"), points.get("control for garden park"), points.get("garden side park")).linear(points.get("start"), points.get("garden side park")));

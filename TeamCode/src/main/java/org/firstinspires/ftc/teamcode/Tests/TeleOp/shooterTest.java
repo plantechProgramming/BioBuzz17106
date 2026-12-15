@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.TeamOpMode;
 import org.firstinspires.ftc.teamcode.subsystems.AutoCommands;
 
-@TeleOp(group = "teleop tests")
+@TeleOp(group = "teleop tests", name = "shooter test")
 public class shooterTest extends TeamOpMode {
 
     @Override

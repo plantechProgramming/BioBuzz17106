@@ -24,7 +24,6 @@ public class PoseFunctions {
     public static final double LEN_FIELD = 360.172; // in cm
     public Pose2D goalPose = new Pose2D(DistanceUnit.CM,0,0,AngleUnit.DEGREES,0);
     public void updateGoal(){ // in official ftc cords
-        System.out.println("updating goal");
         final Pose2D GOAL_POSE_POSITIVE_Y_X = new Pose2D(DistanceUnit.CM,38.5,34,AngleUnit.DEGREES,0);
         if(Alliance.get() == Alliance.RED){
             if(robotPose.xFTC() > 0)

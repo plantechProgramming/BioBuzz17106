@@ -38,17 +38,17 @@ public class Components {
     }
     
     public void initIntake(){
-        intakeMotor = hardwareMap.get(DcMotorEx.class,"Intake");
+        intakeMotor = hardwareMap.get(DcMotorEx.class,"intakeUp");
         intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
     
     public void initInBetween(){
-        SL = hardwareMap.get(CRServo.class,"SL");
-        SL.setDirection(CRServo.Direction.REVERSE);
-        SR = hardwareMap.get(CRServo.class,"SR");
-        SR.setDirection(CRServo.Direction.REVERSE);
+//        SL = hardwareMap.get(CRServo.class,"SL");
+//        SL.setDirection(CRServo.Direction.REVERSE);
+//        SR = hardwareMap.get(CRServo.class,"SR");
+//        SR.setDirection(CRServo.Direction.REVERSE);
 
-        inBetweenMotor = hardwareMap.get(DcMotorEx.class, "inbetween");
+        inBetweenMotor = hardwareMap.get(DcMotorEx.class, "intakeDown");
         inBetweenMotor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
     

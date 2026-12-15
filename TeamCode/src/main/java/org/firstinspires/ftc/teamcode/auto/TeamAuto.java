@@ -5,8 +5,11 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
+import com.skeletonarmy.marrow.prompts.OptionPrompt;
+import com.skeletonarmy.marrow.prompts.Prompter;
 
 import org.firstinspires.ftc.teamcode.Misc.DataSaving;
+import org.firstinspires.ftc.teamcode.Misc.Utils.Alliance;
 import org.firstinspires.ftc.teamcode.Misc.Utils.TelemetryUtils;
 import org.firstinspires.ftc.teamcode.TeamOpMode;
 import org.firstinspires.ftc.teamcode.auto.autos.paths.Paths;
@@ -18,7 +21,6 @@ public abstract class TeamAuto extends TeamOpMode {
     protected Paths path;
     protected PedroDriveTrain pedroDriveTrain;
     protected boolean flowerStart;
-
     @Override
     public void run(){
         Scheduler.reset();
@@ -48,5 +50,11 @@ public abstract class TeamAuto extends TeamOpMode {
     @Override
     protected void end() {
 //        System.out.println("auto loop time: " + Arrays.toString(extras.getHistogram()));
+    }
+    protected void initLoop(){
+        prompter.run();
+    }
+    protected void onPromptsComplete() {
+        Alliance.set(prompter.get("alliance"));
     }
 }

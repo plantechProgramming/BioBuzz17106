@@ -1,12 +1,17 @@
 package org.firstinspires.ftc.teamcode;
 
+import android.speech.SpeechRecognizer;
+
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.skeletonarmy.marrow.prompts.OptionPrompt;
+import com.skeletonarmy.marrow.prompts.Prompter;
 
 import org.firstinspires.ftc.teamcode.Misc.Components;
 import org.firstinspires.ftc.teamcode.Misc.RobotPose;
+import org.firstinspires.ftc.teamcode.Misc.Utils.Alliance;
 import org.firstinspires.ftc.teamcode.Misc.Utils.PoseFunctions;
 import org.firstinspires.ftc.teamcode.Misc.pedro.Constants;
 
@@ -17,22 +22,28 @@ public abstract class TeamOpMode extends LinearOpMode {
     protected RobotPose robotPose;
     private void initAll(){
         components.initDriveTrain();
-//        components.initIntake();
-//        components.initInBetween();
+        components.initIntake();
+        components.initInBetween();
         components.initShooter();
         components.initDashboard();
         components.initLL();
 //        components.initLogiCam();
     }
 
+    protected Prompter prompter;
     private void initThings(){ // random things that need to be initialized here
         telemetry = new MultipleTelemetry(telemetry, components.dashboardTelemetry);
+        prompter = new Prompter(telemetry, gamepad1, gamepad2);
         follower = Constants.create(hardwareMap);
         Scheduler.reset();
         follower.update();
         components.robotPose = new RobotPose(follower);
         this.robotPose = components.robotPose;
         components.poseFuncs = new PoseFunctions(robotPose);
+        prompter.prompt("alliance", new OptionPrompt<>("Select Alliance", Alliance.RED, Alliance.BLUE))
+                .showSummary()
+                .onComplete(this::onPromptsComplete);
+
     }
     @Override
     public void runOpMode() throws InterruptedException  {
@@ -40,6 +51,9 @@ public abstract class TeamOpMode extends LinearOpMode {
         initAll();
         initThings();
         postInit();
+        while (opModeInInit()){
+            initLoop();
+        }
         waitForStart();
 
         if (opModeIsActive()) {
@@ -50,6 +64,12 @@ public abstract class TeamOpMode extends LinearOpMode {
     }
 
     protected void postInit() {
+
+    }
+    protected void initLoop() {
+
+    }
+    protected void onPromptsComplete() {
 
     }
     protected abstract void run();

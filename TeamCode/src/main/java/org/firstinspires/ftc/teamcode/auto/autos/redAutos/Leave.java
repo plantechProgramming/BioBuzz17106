@@ -9,11 +9,10 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.Misc.Utils.Alliance;
 import org.firstinspires.ftc.teamcode.auto.TeamAuto;
 
-@Autonomous(name = "\uD83D\uDFE5 leave", group = "Red")
+@Autonomous(name = "leave", group = "Red")
 public class Leave extends TeamAuto {
     @Override
     public void postInit() {
-        Alliance.set(Alliance.RED);
         flowerStart = false;
     }
 
