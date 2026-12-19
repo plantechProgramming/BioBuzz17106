@@ -23,11 +23,10 @@ public abstract class TeamOpMode extends LinearOpMode {
     private void initAll(){
         components.initDriveTrain();
         components.initIntake();
-        components.initInBetween();
+        components.initBlockers();
         components.initShooter();
         components.initDashboard();
         components.initLL();
-//        components.initLogiCam();
     }
 
     protected Prompter prompter;

@@ -22,7 +22,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Camera.Limelight;
 public class AutoCommands{
     public Shooter shooter;
     public Intake intake;
-    public InBetween inBetween;
+    public Blockers blockers;
     Follower follower;
     Limelight limelight;
     PoseFunctions poseFuncs;
@@ -36,7 +36,7 @@ public class AutoCommands{
     public AutoCommands(Components components){
         shooter = components.shooter;
 //        intake = new Intake();
-//        inBetween = new InBetween();
+        blockers = new Blockers(components);
         limelight = new Limelight(components);
     }
 
@@ -79,14 +79,14 @@ public class AutoCommands{
 
     public Command shoot(){
         return sequential(
-                inBetween.inFull(),
+                blockers.deactivateBoth(),
                 intake.take()
         );
     }
 
     public Command take(){
         return parallel(
-                inBetween.inPart(),
+                blockers.activateBoth(),
                 intake.take()
         );
     }
@@ -101,6 +101,7 @@ public class AutoCommands{
 
     public Command out(){ // including the shooter
         return parallel(
+                blockers.deactivateBoth(),
                 partialOut(),
                 shooter.out()
         );
@@ -108,15 +109,13 @@ public class AutoCommands{
 
     public Command partialOut(){ // not including the shooter
         return parallel(
-                intake.out(),
-                inBetween.out()
+                intake.out()
         );
     }
 
-    public Command stopAll(){ // not including the shooter
+    public Command stopIntake(){ // not including the shooter
         return parallel(
-                intake.stop(),
-                inBetween.stop()
+                intake.stop()
         );
     }
     public Command scoreWithDelay(Path path, double delay){
@@ -131,14 +130,7 @@ public class AutoCommands{
         return sequential(
                 take(),
                 follow(follower, grabPath),
-                stopAll()
-        );
-    }
-    public Command intakeWithSpeed(Path grabPath, double speed){
-        return sequential(
-                take(),
-//                follow(follower, grabPath, speed), // you cant do this in the new ivy version so you will have to put the limit on the path
-                stopAll()
+                stopIntake()
         );
     }
 
@@ -158,8 +150,6 @@ public class AutoCommands{
         }
         return sequential(
                 waitMs(delay)
-//                intake.take(),
-//                inBetween.inBetweenInPart()
         );
     }
 

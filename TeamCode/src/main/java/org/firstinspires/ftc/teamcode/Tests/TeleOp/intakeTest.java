@@ -1,27 +1,27 @@
 package org.firstinspires.ftc.teamcode.Tests.TeleOp;
 
 
+import static com.pedropathing.ivy.Scheduler.schedule;
+
+import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.TeamOpMode;
 import org.firstinspires.ftc.teamcode.subsystems.AutoCommands;
+import org.firstinspires.ftc.teamcode.subsystems.Blockers;
 
-@TeleOp(group = "teleop tests",name = "motor test")
+@TeleOp(group = "teleop tests",name = "intake test")
 public class intakeTest extends TeamOpMode  {
 
     @Override
     protected void run() {
-
         while(opModeIsActive()){
-            if(gamepad1.a){
-                components.intakeMotor.setPower(0.5);
-                components.inBetweenMotor.setPower(0.5);
-            }else {
-                components.intakeMotor.setPower(0);
-                components.inBetweenMotor.setPower(0);
-            }
-            components.nectarShooter.setPower(gamepad1.right_trigger);
-//            components.nectarShooter.setPower(-gamepad1.left_trigger);
+            if (gamepad1.a)
+                components.intakeDown.setPower(0.3);
+            else if (gamepad1.b)
+                components.intakeUp.setPower(0.3);
+            telemetry.update();
+            Scheduler.execute();
         }
     }
 

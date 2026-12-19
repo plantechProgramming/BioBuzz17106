@@ -7,18 +7,22 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraName;
 import org.firstinspires.ftc.teamcode.Misc.Utils.PoseFunctions;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
+import java.security.PublicKey;
+
 public class Components {
     HardwareMap hardwareMap;
 
-    public CRServo SL,SR;
-    public DcMotorEx FL, FR, BL, BR; //odometry is for testing purposes
-    public DcMotorEx inBetweenMotor, nectarShooter, pollenShooter,intakeMotor; //odometry is for testing purposes
+    public Servo nectarServo, pollenServo;
+    public DcMotorEx FL, FR, BL, BR;
+    public DcMotorEx nectarShooter, pollenShooter;
+    public DcMotorEx intakeUp, intakeDown;
     public Telemetry dashboardTelemetry;
     public Limelight3A ll;
     public CameraName logiCam;
@@ -38,18 +42,14 @@ public class Components {
     }
     
     public void initIntake(){
-        intakeMotor = hardwareMap.get(DcMotorEx.class,"intakeUp");
-        intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        intakeUp = hardwareMap.get(DcMotorEx.class,"intakeUp");
+        intakeDown = hardwareMap.get(DcMotorEx.class,"intakeDown");
     }
-    
-    public void initInBetween(){
-//        SL = hardwareMap.get(CRServo.class,"SL");
-//        SL.setDirection(CRServo.Direction.REVERSE);
-//        SR = hardwareMap.get(CRServo.class,"SR");
-//        SR.setDirection(CRServo.Direction.REVERSE);
-
-        inBetweenMotor = hardwareMap.get(DcMotorEx.class, "intakeDown");
-        inBetweenMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+    public void initBlockers(){
+        nectarServo = hardwareMap.get(Servo.class, "nectarServo");
+        nectarServo.scaleRange(0, 0.5);
+        pollenServo = hardwareMap.get(Servo.class, "pollenServo");
+        pollenServo.scaleRange(0, 0.5);
     }
     
     public void initShooter(){
