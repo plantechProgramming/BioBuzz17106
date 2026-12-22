@@ -18,21 +18,12 @@ public class DriveTest extends TeamOpMode {
 
     @Override
     protected void run() {
-        Alliance.set(Alliance.BLUE);
-        follower.setPose(new Pose(72, 72, Math.toRadians(0)));
         DriveTrain driveTrain = new DriveTrain(components);
-        PedroDriveTrain pedroDriveTrain = new PedroDriveTrain(follower, components);
 
         while(opModeIsActive()){
             driveTrain.forward();
             driveTrain.updateTelemetry(telemetry);
-            pedroDriveTrain.updateTelemetry(telemetry);
-            new DashboardCanvas()
-                    .addRobotAsCircle(robotPose.ftc())
-                    .draw();
             telemetry.update();
-            Scheduler.execute();
-            follower.update();
         }
     }
 

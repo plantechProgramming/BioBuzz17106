@@ -9,17 +9,20 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.TeamOpMode;
 import org.firstinspires.ftc.teamcode.subsystems.AutoCommands;
 import org.firstinspires.ftc.teamcode.subsystems.Blockers;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
 
 @TeleOp(group = "teleop tests",name = "intake test")
 public class intakeTest extends TeamOpMode  {
 
     @Override
     protected void run() {
+        Intake intake = new Intake(components);
+        Blockers blockers = new Blockers(components);
         while(opModeIsActive()){
             if (gamepad1.a)
-                components.intakeDown.setPower(0.3);
-            else if (gamepad1.b)
-                components.intakeUp.setPower(0.3);
+                schedule(blockers.activateBoth());
+            else if(gamepad1.b)
+                schedule(blockers.deactivateBoth());
             telemetry.update();
             Scheduler.execute();
         }

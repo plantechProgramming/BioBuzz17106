@@ -2,8 +2,6 @@ package org.firstinspires.ftc.teamcode.Misc;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
-import com.qualcomm.robotcore.hardware.CRServo;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -12,9 +10,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraName;
 import org.firstinspires.ftc.teamcode.Misc.Utils.PoseFunctions;
-import org.firstinspires.ftc.teamcode.subsystems.Shooter;
-
-import java.security.PublicKey;
+import org.firstinspires.ftc.teamcode.subsystems.NectarShooter;
 
 public class Components {
     HardwareMap hardwareMap;
@@ -29,7 +25,7 @@ public class Components {
     public FtcDashboard dashboard;
 
     public RobotPose robotPose;
-    public Shooter shooter;
+    public NectarShooter shooter;
     public PoseFunctions poseFuncs;
     public Components(HardwareMap hardwareMap){
         this.hardwareMap = hardwareMap;
@@ -60,7 +56,7 @@ public class Components {
         nectarShooter = hardwareMap.get(DcMotorEx.class, "nectarShooter");
         nectarShooter.setDirection(DcMotorSimple.Direction.FORWARD);
         nectarShooter.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
-        shooter = new Shooter(this);
+        shooter = new NectarShooter(this);
     }
 
     
