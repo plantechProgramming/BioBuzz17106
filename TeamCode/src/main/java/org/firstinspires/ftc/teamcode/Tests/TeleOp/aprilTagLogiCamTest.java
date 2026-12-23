@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.tests.teleop;
+package org.firstinspires.ftc.teamcode.Tests.TeleOp;
 
 
 import com.acmerobotics.dashboard.config.Config;

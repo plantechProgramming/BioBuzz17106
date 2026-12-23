@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.Misc.Utils.Alliance;
 import org.firstinspires.ftc.teamcode.Misc.Utils.Extras;
 import org.firstinspires.ftc.teamcode.Misc.pedro.Constants;
-import org.firstinspires.ftc.teamcode.auto.autos.paths.Paths;
+import org.firstinspires.ftc.teamcode.auto.paths.Paths;
 
 @Autonomous(group = "autonomous tests")
 public class testPedro extends LinearOpMode {

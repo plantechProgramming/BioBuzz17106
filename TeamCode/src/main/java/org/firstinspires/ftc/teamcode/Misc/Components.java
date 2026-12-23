@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraName;
 import org.firstinspires.ftc.teamcode.Misc.Utils.PoseFunctions;
-import org.firstinspires.ftc.teamcode.subsystems.NectarShooter;
+import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 public class Components {
     HardwareMap hardwareMap;
@@ -25,7 +25,7 @@ public class Components {
     public FtcDashboard dashboard;
 
     public RobotPose robotPose;
-    public NectarShooter shooter;
+    public Shooter shooterNectar, shooterPollen;
     public PoseFunctions poseFuncs;
     public Components(HardwareMap hardwareMap){
         this.hardwareMap = hardwareMap;
@@ -56,7 +56,8 @@ public class Components {
         nectarShooter = hardwareMap.get(DcMotorEx.class, "nectarShooter");
         nectarShooter.setDirection(DcMotorSimple.Direction.FORWARD);
         nectarShooter.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
-        shooter = new NectarShooter(this);
+        shooterNectar = new Shooter(this, true);
+        shooterPollen = new Shooter(this, false);
     }
 
     

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.auto.autos.redAutos;
+package org.firstinspires.ftc.teamcode.auto.autos;
 
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
@@ -6,20 +6,19 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
-import org.firstinspires.ftc.teamcode.Misc.Utils.Alliance;
 import org.firstinspires.ftc.teamcode.auto.TeamAuto;
 
-@Autonomous(name = "leave", group = "Red")
-public class Leave extends TeamAuto {
+@Autonomous(name = "\uD83C\uDF38 leave", group = "Red")
+public class LeaveFlower extends TeamAuto {
     @Override
     public void postInit() {
-        flowerStart = false;
+        flowerStart = true;
     }
 
     @Override
     public Command autoRoutine() {
         return sequential(
-            follow(follower, path.get("start to park"))
+            follow(follower, path.get("flower start to park"))
         );
     }
 }

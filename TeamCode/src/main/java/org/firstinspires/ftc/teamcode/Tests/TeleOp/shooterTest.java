@@ -18,8 +18,8 @@ public class shooterTest extends TeamOpMode {
     protected void run() {
         AutoCommands commands = new AutoCommands(components);
         while(opModeIsActive()){
-            schedule(components.shooter.variableShoot(gamepad1.dpad_up, gamepad1.dpad_down, 0.005));
-            components.shooter.updateTelemetry(telemetry);
+            schedule(commands.varibleShootBoth(gamepad1));
+            commands.updateBothShooterTelemetry(telemetry);
 
             telemetry.update();
             schedule(commands.periodic());

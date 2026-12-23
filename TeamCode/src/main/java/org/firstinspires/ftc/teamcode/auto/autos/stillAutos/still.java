@@ -1,14 +1,11 @@
-package org.firstinspires.ftc.teamcode.auto.autos.redAutos.stillAutos;
+package org.firstinspires.ftc.teamcode.auto.autos.stillAutos;
 
 import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
-import org.firstinspires.ftc.teamcode.Misc.Utils.Alliance;
-import org.firstinspires.ftc.teamcode.TeamOpMode;
 import org.firstinspires.ftc.teamcode.auto.TeamAuto;
-import org.firstinspires.ftc.teamcode.auto.autos.paths.Paths;
 
 
 @Autonomous(name = "still", group = "still")

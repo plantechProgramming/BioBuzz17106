@@ -1,19 +1,13 @@
-package org.firstinspires.ftc.teamcode.auto.autos.paths;
+package org.firstinspires.ftc.teamcode.auto.paths;
 
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
 
-import android.util.Pair;
-
-import com.pedropathing.follower.Follower;
-import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Misc.Utils.Alliance;
 import org.firstinspires.ftc.teamcode.Misc.Utils.PoseFunctions;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 

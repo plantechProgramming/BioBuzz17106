@@ -8,13 +8,15 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.hardware.Gamepad;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Misc.Components;
 import org.firstinspires.ftc.teamcode.Misc.Utils.PoseFunctions;
 import org.firstinspires.ftc.teamcode.subsystems.Camera.Limelight;
 
 public class AutoCommands{
-    public NectarShooter shooter;
+    public Shooter shooterPollen, shooterNectar;
     public Intake intake;
     public Blockers blockers;
     Follower follower;
@@ -28,15 +30,35 @@ public class AutoCommands{
     }
 
     public AutoCommands(Components components){
-        shooter = components.shooter;
+        shooterNectar = components.shooterNectar;
+        shooterPollen = components.shooterPollen;
 //        intake = new Intake();
         blockers = new Blockers(components);
         limelight = new Limelight(components);
     }
+    private final double POW_JUMPS = 0.005;
+    public Command varibleShootBoth(Gamepad gamepad1){
+        return parallel(
+                shooterNectar.variableShoot(gamepad1.dpad_up, gamepad1.dpad_down, POW_JUMPS),
+                shooterPollen.variableShoot(gamepad1.dpad_up, gamepad1.dpad_down, POW_JUMPS)
+        );
+    }
+    public Command variableInterpolationShootBoth(Gamepad gamepad1){
+        return parallel(
+                shooterNectar.interpolationVariableShoot(gamepad1.dpad_up, gamepad1.dpad_down, POW_JUMPS),
+                shooterPollen.interpolationVariableShoot(gamepad1.dpad_up, gamepad1.dpad_down, POW_JUMPS)
+        );
+    }
+
+    public void updateBothShooterTelemetry(Telemetry telemetry){
+        shooterNectar.updateTelemetry(telemetry);
+        shooterPollen.updateTelemetry(telemetry);
+    }
 
     public Command periodic(){
-        return sequential(
-                shooter.periodic()
+        return parallel(
+                shooterNectar.periodic(),
+                shooterPollen.periodic()
         );
     }
 
@@ -97,7 +119,8 @@ public class AutoCommands{
         return parallel(
                 blockers.deactivateBoth(),
                 partialOut(),
-                shooter.out()
+                shooterPollen.out(),
+                shooterNectar.out()
         );
     }
 
