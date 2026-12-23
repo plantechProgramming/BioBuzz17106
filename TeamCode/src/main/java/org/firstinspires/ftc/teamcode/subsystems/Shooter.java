@@ -14,6 +14,9 @@ import org.firstinspires.ftc.teamcode.Misc.GetVelocity;
 import org.firstinspires.ftc.teamcode.Misc.Components;
 import org.firstinspires.ftc.teamcode.Misc.Utils.PoseFunctions;
 import org.firstinspires.ftc.teamcode.Misc.Utils.TelemetryUtils;
+
+import java.util.function.Function;
+
 @Config
 @Configurable
 public class Shooter {
@@ -22,45 +25,45 @@ public class Shooter {
     DcMotorEx shooterMotor;
     GetVelocity shooterVelocity;
     boolean isNectar;
-    public static double pollenKP = 0.001, pollenKI = 0, pollenKD = 0;
-    public static double nectarKP = 0.001, nectarKI = 0, nectarKD = 0;
-    private double kP = 0, kI = 0, kD = 0;
-    PIDCoefficients coefficients = new PIDCoefficients(kP,kI,kD);
-    BasicPID controller = new BasicPID(coefficients);
+    public static double pollenKP = 0.0035, pollenKI = 0.00000000000002, pollenKD = 0;
+    public static double nectarKP = 0.0035, nectarKI = 0.00000000000002, nectarKD = 0;
+    private double kP, kI, kD;
+    Function<Double, Double> interpolation;
+    BasicPID controller;
     public Shooter(Components components, boolean isNectar) {
         if(isNectar){
             shooterMotor = components.nectarShooter;
             kP = nectarKP;
             kI = nectarKI;
             kD = nectarKD;
+            interpolation = dis -> 0.00000149018 * Math.pow(dis, 2) + 0.0000836022 * dis + 0.35805;
         }
         else{
             shooterMotor = components.pollenShooter;
             kP = pollenKP;
             kI = pollenKI;
             kD = pollenKD;
+            interpolation = dis -> 0.00000149018 * Math.pow(dis, 2) + 0.0000836022 * dis + 0.35805;
         }
         shooterVelocity = new GetVelocity(shooterMotor, 0.05);
         poseFuncs = new PoseFunctions(components.robotPose);
         this.isNectar = isNectar;
+        PIDCoefficients coefficients = new PIDCoefficients(kP,kI,kD);
+        controller = new BasicPID(coefficients);
     }
     double prevGivenMotorPower = 0;
     public void updateTelemetry(Telemetry telemetry){
-        if(isNectar)
-            TelemetryUtils.addTitle(telemetry, "staring nectar shooter telemetry");
-        else
-            TelemetryUtils.addTitle(telemetry, "staring pollen shooter telemetry");
-        telemetry.addData("cur v nectar", shooterVelocity.getRawVelocity());
-        telemetry.addData("wanted vel", wantedPow*MAX_RPM);
+        String shooterName = isNectar ? "nectar" : "pollen";
+        TelemetryUtils.addTitle(telemetry, "staring " + shooterName + " shooter telemetry");
+        telemetry.addData("cur vel " + shooterName, shooterVelocity.getRawVelocity());
+        telemetry.addData("wanted vel " + shooterName, wantedPow*MAX_RPM);
+        telemetry.addData("pow " + shooterName, shooterMotor.getPower());
         if(Math.signum(shooterMotor.getPower()) != Math.signum(prevGivenMotorPower))
             telemetry.addLine("\\u26A0\\uFE0F motor has changed direction, motor might be heating \\u26A0\\uFE0F");
-        if(isNectar)
-            TelemetryUtils.addTitle(telemetry, "ending nectar shooter telemetry");
-        else
-            TelemetryUtils.addTitle(telemetry, "ending pollen shooter telemetry");
+        TelemetryUtils.addTitle(telemetry, "ending " + shooterName + " shooter telemetry");
         prevGivenMotorPower = shooterMotor.getPower();
     }
-    protected double wantedPow = 0;
+    double wantedPow = 0;
     boolean prevMore = false;
     boolean prevLess = false;
     double variablePow = 0;
@@ -91,6 +94,7 @@ public class Shooter {
         double currVel = shooterVelocity.getRawVelocity();
         double wantedVel = wantedPow*MAX_RPM;
         double output = controller.calculate(wantedVel, currVel);
+        System.out.println("wanted vel: " + wantedVel + " curr vel: " + currVel + " output: " + output);
         return setPower(output, shooterMotor);
     }
 
@@ -99,7 +103,7 @@ public class Shooter {
     }
 
     public double getInterpolation(double dis){
-        return (0.00000149018 * Math.pow(dis, 2) + 0.0000836022 * dis + 0.35805);
+        return interpolation.apply(dis);
     }
 
     public double getInterpolationVariableShoot(boolean more, boolean less, double jumps) {
