@@ -25,7 +25,7 @@ public class Shooter {
     DcMotorEx shooterMotor;
     GetVelocity shooterVelocity;
     boolean isNectar;
-    public static double pollenKP = 0.0035, pollenKI = 0.00000000000002, pollenKD = 0;
+    public static double pollenKP = 0.0035, pollenKI = 0.00000000000002, pollenKD = 0.05;
     public static double nectarKP = 0.0035, nectarKI = 0.00000000000002, nectarKD = 0;
     private double kP, kI, kD;
     Function<Double, Double> interpolation;
@@ -59,7 +59,7 @@ public class Shooter {
         telemetry.addData("wanted vel " + shooterName, wantedPow*MAX_RPM);
         telemetry.addData("pow " + shooterName, shooterMotor.getPower());
         if(Math.signum(shooterMotor.getPower()) != Math.signum(prevGivenMotorPower))
-            telemetry.addLine("\\u26A0\\uFE0F motor has changed direction, motor might be heating \\u26A0\\uFE0F");
+            telemetry.addLine("motor has changed direction, motor might be heating");
         TelemetryUtils.addTitle(telemetry, "ending " + shooterName + " shooter telemetry");
         prevGivenMotorPower = shooterMotor.getPower();
     }
