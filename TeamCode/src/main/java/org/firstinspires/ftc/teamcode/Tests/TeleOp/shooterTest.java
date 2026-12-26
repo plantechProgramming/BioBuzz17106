@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.Misc.GetVelocity;
 import org.firstinspires.ftc.teamcode.TeamOpMode;
 import org.firstinspires.ftc.teamcode.subsystems.AutoCommands;
+import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 @TeleOp(group = "teleop tests", name = "shooter test")
 public class shooterTest extends TeamOpMode {
@@ -20,7 +21,6 @@ public class shooterTest extends TeamOpMode {
         while(opModeIsActive()){
             schedule(commands.varibleShootBoth(gamepad1));
             commands.updateBothShooterTelemetry(telemetry);
-
             telemetry.update();
             schedule(commands.periodic());
             Scheduler.execute();

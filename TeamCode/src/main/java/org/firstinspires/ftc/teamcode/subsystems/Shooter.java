@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.ThermalEquilibrium.homeostasis.Controllers.Feedback.BasicPID;
+import com.ThermalEquilibrium.homeostasis.Controllers.Feedforward.BasicFeedforward;
+import com.ThermalEquilibrium.homeostasis.Parameters.FeedforwardCoefficients;
 import com.ThermalEquilibrium.homeostasis.Parameters.PIDCoefficients;
 import com.acmerobotics.dashboard.config.Config;
 import com.bylazar.configurables.annotations.Configurable;
@@ -25,17 +27,24 @@ public class Shooter {
     DcMotorEx shooterMotor;
     GetVelocity shooterVelocity;
     boolean isNectar;
-    public static double pollenKP = 0.0035, pollenKI = 0.00000000000002, pollenKD = 0.05;
-    public static double nectarKP = 0.0035, nectarKI = 0.00000000000002, nectarKD = 0;
+    public static double pollenKP = 0.002, pollenKI = 0, pollenKD = 0;
+    public static double pollenKV = 0.00014, pollenKA = 0, pollenKS = 0.065;
+    public static double nectarKP = 0.0016, nectarKI = 0, nectarKD = 0;
+    public static double nectarKV = 0.000155, nectarKA = 0, nectarKS = 0.05;
     private double kP, kI, kD;
+    private double kV, kA, kS;
     Function<Double, Double> interpolation;
-    BasicPID controller;
+    BasicPID controllerPID;
+    BasicFeedforward controllerFF;
     public Shooter(Components components, boolean isNectar) {
         if(isNectar){
             shooterMotor = components.nectarShooter;
             kP = nectarKP;
             kI = nectarKI;
             kD = nectarKD;
+            kV = nectarKV;
+            kA = nectarKA;
+            kS = nectarKS;
             interpolation = dis -> 0.00000149018 * Math.pow(dis, 2) + 0.0000836022 * dis + 0.35805;
         }
         else{
@@ -43,13 +52,18 @@ public class Shooter {
             kP = pollenKP;
             kI = pollenKI;
             kD = pollenKD;
+            kV = pollenKV;
+            kA = pollenKA;
+            kS = pollenKS;
             interpolation = dis -> 0.00000149018 * Math.pow(dis, 2) + 0.0000836022 * dis + 0.35805;
         }
         shooterVelocity = new GetVelocity(shooterMotor, 0.05);
         poseFuncs = new PoseFunctions(components.robotPose);
         this.isNectar = isNectar;
-        PIDCoefficients coefficients = new PIDCoefficients(kP,kI,kD);
-        controller = new BasicPID(coefficients);
+        PIDCoefficients PIDCoefficients = new PIDCoefficients(kP, kI, kD);
+        controllerPID = new BasicPID(PIDCoefficients);
+        FeedforwardCoefficients FFCoefficients = new FeedforwardCoefficients(kV, kA, kS);
+        controllerFF = new BasicFeedforward(FFCoefficients);
     }
     double prevGivenMotorPower = 0;
     public void updateTelemetry(Telemetry telemetry){
@@ -93,7 +107,7 @@ public class Shooter {
     public Command periodic(){
         double currVel = shooterVelocity.getRawVelocity();
         double wantedVel = wantedPow*MAX_RPM;
-        double output = controller.calculate(wantedVel, currVel);
+        double output = controllerPID.calculate(wantedVel, currVel) + controllerFF.calculate(0, wantedVel, 0) + Math.signum(wantedVel)*kS;
         System.out.println("wanted vel: " + wantedVel + " curr vel: " + currVel + " output: " + output);
         return setPower(output, shooterMotor);
     }
