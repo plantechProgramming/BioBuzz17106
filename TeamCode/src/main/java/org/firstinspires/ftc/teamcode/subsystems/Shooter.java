@@ -38,7 +38,7 @@ public class Shooter {
     BasicFeedforward controllerFF;
     public Shooter(Components components, boolean isNectar) {
         if(isNectar){
-            shooterMotor = components.nectarShooter;
+            shooterMotor = components.nectarMotor;
             kP = nectarKP;
             kI = nectarKI;
             kD = nectarKD;
@@ -48,14 +48,14 @@ public class Shooter {
             interpolation = dis -> 0.00000149018 * Math.pow(dis, 2) + 0.0000836022 * dis + 0.35805;
         }
         else{
-            shooterMotor = components.pollenShooter;
+            shooterMotor = components.pollenMotor;
             kP = pollenKP;
             kI = pollenKI;
             kD = pollenKD;
             kV = pollenKV;
             kA = pollenKA;
             kS = pollenKS;
-            interpolation = dis -> 0.00000149018 * Math.pow(dis, 2) + 0.0000836022 * dis + 0.35805;
+            interpolation = dis -> 0.43923 * Math.pow(1.00158, dis);
         }
         shooterVelocity = new GetVelocity(shooterMotor, 0.05);
         poseFuncs = new PoseFunctions(components.robotPose);
@@ -74,6 +74,12 @@ public class Shooter {
         telemetry.addData("pow " + shooterName, shooterMotor.getPower());
         if(Math.signum(shooterMotor.getPower()) != Math.signum(prevGivenMotorPower))
             telemetry.addLine("motor has changed direction, motor might be heating");
+        telemetry.addData("kP", kP);
+        telemetry.addData("kI", kI);
+        telemetry.addData("kD", kD);
+        telemetry.addData("kV", kV);
+        telemetry.addData("kA", kA);
+        telemetry.addData("kS", kS);
         TelemetryUtils.addTitle(telemetry, "ending " + shooterName + " shooter telemetry");
         prevGivenMotorPower = shooterMotor.getPower();
     }

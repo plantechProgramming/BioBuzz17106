@@ -17,7 +17,7 @@ public class Components {
 
     public Servo nectarServo, pollenServo;
     public DcMotorEx FL, FR, BL, BR;
-    public DcMotorEx nectarShooter, pollenShooter;
+    public DcMotorEx nectarMotor, pollenMotor;
     public DcMotorEx intakeUp, intakeDown;
     public Telemetry dashboardTelemetry;
     public Limelight3A ll;
@@ -49,15 +49,13 @@ public class Components {
     }
     
     public void initShooter(){
-        pollenShooter = hardwareMap.get(DcMotorEx.class, "pollenShooter");
-        pollenShooter.setDirection(DcMotorSimple.Direction.FORWARD);
-        pollenShooter.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+        pollenMotor = hardwareMap.get(DcMotorEx.class, "pollenShooter");
+        pollenMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+        pollenMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
 
-        nectarShooter = hardwareMap.get(DcMotorEx.class, "nectarShooter");
-        nectarShooter.setDirection(DcMotorSimple.Direction.FORWARD);
-        nectarShooter.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
-        shooterNectar = new Shooter(this, true);
-        shooterPollen = new Shooter(this, false);
+        nectarMotor = hardwareMap.get(DcMotorEx.class, "nectarShooter");
+        nectarMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+        nectarMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
     }
 
     

@@ -14,6 +14,7 @@ import org.firstinspires.ftc.teamcode.Misc.RobotPose;
 import org.firstinspires.ftc.teamcode.Misc.Utils.Alliance;
 import org.firstinspires.ftc.teamcode.Misc.Utils.PoseFunctions;
 import org.firstinspires.ftc.teamcode.Misc.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 
 public abstract class TeamOpMode extends LinearOpMode {
@@ -39,6 +40,8 @@ public abstract class TeamOpMode extends LinearOpMode {
         components.robotPose = new RobotPose(follower);
         this.robotPose = components.robotPose;
         components.poseFuncs = new PoseFunctions(robotPose);
+        components.shooterNectar = new Shooter(components, true);
+        components.shooterPollen = new Shooter(components, false);
         prompter.prompt("alliance", new OptionPrompt<>("Select Alliance", Alliance.RED, Alliance.BLUE))
                 .showSummary()
                 .onComplete(this::onPromptsComplete);
