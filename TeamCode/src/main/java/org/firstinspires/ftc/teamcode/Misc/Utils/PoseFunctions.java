@@ -40,8 +40,8 @@ public class PoseFunctions {
     }
 
     public static Pose2D getTag(){ // in official ftc cords
-        final double Y_TAG_OFFSET = 30;
-        final double X_TAG_OFFSET = 35;
+        final double Y_TAG_OFFSET = 40;
+        final double X_TAG_OFFSET = 36;
         if(Alliance.get() == Alliance.RED){
             return new Pose2D(DistanceUnit.CM,-LEN_FIELD/2+ X_TAG_OFFSET, LEN_FIELD/2- Y_TAG_OFFSET,AngleUnit.DEGREES,0);
         }

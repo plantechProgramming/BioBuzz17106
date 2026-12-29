@@ -33,6 +33,7 @@ public class TeleOp extends TeamOpMode {
             new DashboardCanvas()
                     .addPreciseRobot(components.robotPose.ftc())
                     .draw();
+            telemetry.addData("vel in dis 130", components.shooterPollen.getInterpolation(300));
             telemetry.update();
             schedule(commands.periodic());
             components.poseFuncs.updateGoal();

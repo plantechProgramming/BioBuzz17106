@@ -55,7 +55,7 @@ public class Shooter {
             kV = pollenKV;
             kA = pollenKA;
             kS = pollenKS;
-            interpolation = dis -> 0.43923 * Math.pow(1.00158, dis);
+            interpolation = dis -> -0.00000416667 * Math.pow(dis, 2) + 0.00204167 * dis + 0.345;
         }
         shooterVelocity = new GetVelocity(shooterMotor, 0.05);
         poseFuncs = new PoseFunctions(components.robotPose);
