@@ -2,10 +2,6 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import static com.pedropathing.ivy.commands.Commands.instant;
 
-import com.ThermalEquilibrium.homeostasis.Controllers.Feedback.BasicPID;
-import com.ThermalEquilibrium.homeostasis.Controllers.Feedforward.BasicFeedforward;
-import com.ThermalEquilibrium.homeostasis.Parameters.FeedforwardCoefficients;
-import com.ThermalEquilibrium.homeostasis.Parameters.PIDCoefficients;
 import com.acmerobotics.dashboard.config.Config;
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.ivy.Command;
@@ -14,6 +10,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Misc.GetVelocity;
 import org.firstinspires.ftc.teamcode.Misc.Components;
+import org.firstinspires.ftc.teamcode.Misc.Utils.PIDFFController;
 import org.firstinspires.ftc.teamcode.Misc.Utils.PoseFunctions;
 import org.firstinspires.ftc.teamcode.Misc.Utils.TelemetryUtils;
 
@@ -27,61 +24,38 @@ public class Shooter {
     DcMotorEx shooterMotor;
     GetVelocity shooterVelocity;
     boolean isNectar;
-    public static double pollenKP = 0.002, pollenKI = 0, pollenKD = 0;
-    public static double pollenKV = 0.00014, pollenKA = 0, pollenKS = 0.065;
+    public static double pollenKP = 0.0024, pollenKI = 0, pollenKD = 0.2;
+    public static double pollenKV = 0.000131, pollenKA = 0, pollenKS = 0.065;
     public static double nectarKP = 0.0016, nectarKI = 0, nectarKD = 0;
     public static double nectarKV = 0.000155, nectarKA = 0, nectarKS = 0.05;
-    private double kP, kI, kD;
-    private double kV, kA, kS;
     Function<Double, Double> interpolation;
-    BasicPID controllerPID;
-    BasicFeedforward controllerFF;
+    PIDFFController controller;
     public Shooter(Components components, boolean isNectar) {
         if(isNectar){
             shooterMotor = components.nectarMotor;
-            kP = nectarKP;
-            kI = nectarKI;
-            kD = nectarKD;
-            kV = nectarKV;
-            kA = nectarKA;
-            kS = nectarKS;
-            System.out.println("entered nectar");
-            interpolation = dis -> 0.00000149018 * Math.pow(dis, 2) + 0.0000836022 * dis + 0.35805;
+            controller = new PIDFFController(nectarKP, nectarKI, nectarKD, nectarKV, nectarKA, nectarKS);
+            interpolation = dis -> 0.463441 * Math.pow(1.00146, dis);
         }
         else{
             shooterMotor = components.pollenMotor;
-            kP = pollenKP;
-            kI = pollenKI;
-            kD = pollenKD;
-            kV = pollenKV;
-            kA = pollenKA;
-            kS = pollenKS;
-            System.out.println("entered pollen");
+            controller = new PIDFFController(pollenKP, pollenKI, pollenKD, pollenKV, pollenKA, pollenKS);
             interpolation = dis -> -0.00000416667 * Math.pow(dis, 2) + 0.00204167 * dis + 0.345;
         }
         shooterVelocity = new GetVelocity(shooterMotor, 0.05);
         poseFuncs = components.poseFuncs;
         this.isNectar = isNectar;
-        PIDCoefficients PIDCoefficients = new PIDCoefficients(kP, kI, kD);
-        controllerPID = new BasicPID(PIDCoefficients);
-        FeedforwardCoefficients FFCoefficients = new FeedforwardCoefficients(kV, kA, kS);
-        controllerFF = new BasicFeedforward(FFCoefficients);
     }
     double prevGivenMotorPower = 0;
     public void updateTelemetry(Telemetry telemetry){
         String shooterName = isNectar ? "nectar" : "pollen";
         TelemetryUtils.addTitle(telemetry, "staring " + shooterName + " shooter telemetry");
-        telemetry.addData("cur vel " + shooterName, shooterVelocity.getRawVelocity());
-        telemetry.addData("wanted vel " + shooterName, wantedPow*MAX_RPM);
-        telemetry.addData("pow " + shooterName, shooterMotor.getPower());
+        TelemetryUtils.addDataWithStart(telemetry, shooterName, " cur vel", shooterVelocity.getRawVelocity());
+        TelemetryUtils.addDataWithStart(telemetry, shooterName, " cur vel filtered", shooterVelocity.getVelocityFilter());
+        TelemetryUtils.addDataWithStart(telemetry, shooterName, " wanted vel", wantedPow*MAX_RPM);
+        TelemetryUtils.addDataWithStart(telemetry, shooterName, " pow", shooterMotor.getPower());
         if(Math.signum(shooterMotor.getPower()) != Math.signum(prevGivenMotorPower))
-            telemetry.addLine("motor has changed direction, motor might be heating");
-        telemetry.addData("kP", kP);
-        telemetry.addData("kI", kI);
-        telemetry.addData("kD", kD);
-        telemetry.addData("kV", kV);
-        telemetry.addData("kA", kA);
-        telemetry.addData("kS", kS);
+            telemetry.addLine(shooterName + " motor has changed direction, motor might be heating");
+        TelemetryUtils.addDataWithStart(telemetry, shooterName, " pid vals ", controller);
         TelemetryUtils.addTitle(telemetry, "ending " + shooterName + " shooter telemetry");
         prevGivenMotorPower = shooterMotor.getPower();
     }
@@ -115,7 +89,7 @@ public class Shooter {
     public Command periodic(){
         double currVel = shooterVelocity.getRawVelocity();
         double wantedVel = wantedPow*MAX_RPM;
-        double output = controllerPID.calculate(wantedVel, currVel) + controllerFF.calculate(0, wantedVel, 0) + Math.signum(wantedVel)*kS;
+        double output = controller.getOutputForVel(wantedVel, currVel);
         return setPower(output, shooterMotor);
     }
 
