@@ -45,6 +45,7 @@ public class Shooter {
             kV = nectarKV;
             kA = nectarKA;
             kS = nectarKS;
+            System.out.println("entered nectar");
             interpolation = dis -> 0.00000149018 * Math.pow(dis, 2) + 0.0000836022 * dis + 0.35805;
         }
         else{
@@ -55,10 +56,11 @@ public class Shooter {
             kV = pollenKV;
             kA = pollenKA;
             kS = pollenKS;
+            System.out.println("entered pollen");
             interpolation = dis -> -0.00000416667 * Math.pow(dis, 2) + 0.00204167 * dis + 0.345;
         }
         shooterVelocity = new GetVelocity(shooterMotor, 0.05);
-        poseFuncs = new PoseFunctions(components.robotPose);
+        poseFuncs = components.poseFuncs;
         this.isNectar = isNectar;
         PIDCoefficients PIDCoefficients = new PIDCoefficients(kP, kI, kD);
         controllerPID = new BasicPID(PIDCoefficients);
@@ -114,7 +116,6 @@ public class Shooter {
         double currVel = shooterVelocity.getRawVelocity();
         double wantedVel = wantedPow*MAX_RPM;
         double output = controllerPID.calculate(wantedVel, currVel) + controllerFF.calculate(0, wantedVel, 0) + Math.signum(wantedVel)*kS;
-        System.out.println("wanted vel: " + wantedVel + " curr vel: " + currVel + " output: " + output);
         return setPower(output, shooterMotor);
     }
 
