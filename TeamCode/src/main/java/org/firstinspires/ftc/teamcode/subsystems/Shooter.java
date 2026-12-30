@@ -24,8 +24,8 @@ public class Shooter {
     DcMotorEx shooterMotor;
     GetVelocity shooterVelocity;
     boolean isNectar;
-    public static double pollenKP = 0.0024, pollenKI = 0, pollenKD = 0.2;
-    public static double pollenKV = 0.000131, pollenKA = 0, pollenKS = 0.065;
+    public static double pollenKP = 0.0028, pollenKI = 0, pollenKD = 0.2;
+    public static double pollenKV = 0.00013, pollenKA = 0, pollenKS = 0.065;
     public static double nectarKP = 0.0016, nectarKI = 0, nectarKD = 0;
     public static double nectarKV = 0.000155, nectarKA = 0, nectarKS = 0.05;
     Function<Double, Double> interpolation;
