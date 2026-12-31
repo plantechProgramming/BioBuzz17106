@@ -26,7 +26,7 @@ public class TeleOp extends TeamOpMode {
             schedule(pedroDriveTrain.drive(gamepad1));
             if(gamepad1.left_bumper)
                 schedule(pedroDriveTrain.turnToGoal());
-            schedule(commands.variableInterpolationShootBoth(gamepad1));
+            schedule(components.shooterPollen.interpolationVariableShoot(gamepad1.dpad_up, gamepad1.dpad_down, 0.0025));
             TelemetryUtils.updateCertainTelemetries(telemetry, drivetrain, commands, components.poseFuncs, pedroDriveTrain);
             new DashboardCanvas()
                     .addPreciseRobot(components.robotPose.ftc())

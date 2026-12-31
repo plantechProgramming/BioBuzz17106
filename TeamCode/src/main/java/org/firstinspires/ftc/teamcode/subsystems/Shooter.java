@@ -24,8 +24,8 @@ public class Shooter {
     DcMotorEx shooterMotor;
     GetVelocity shooterVelocity;
     boolean isNectar;
-    public static double pollenKP = 0.0028, pollenKI = 0, pollenKD = 0.2;
-    public static double pollenKV = 0.00013, pollenKA = 0, pollenKS = 0.065;
+    public static double pollenKP = 0.003, pollenKI = 0, pollenKD = 0.02;
+    public static double pollenKV = 0.000125, pollenKA = 0, pollenKS = 0.065;
     public static double nectarKP = 0.0016, nectarKI = 0, nectarKD = 0;
     public static double nectarKV = 0.000155, nectarKA = 0, nectarKS = 0.05;
     Function<Double, Double> interpolation;
@@ -39,7 +39,7 @@ public class Shooter {
         else{
             shooterMotor = components.pollenMotor;
             controller = new PIDFFController(pollenKP, pollenKI, pollenKD, pollenKV, pollenKA, pollenKS);
-            interpolation = dis -> -0.00000416667 * Math.pow(dis, 2) + 0.00204167 * dis + 0.345;
+            interpolation = dis -> 0.0000334044 * dis * dis - 0.00821521 * dis + 1.04692;
         }
         shooterVelocity = new GetVelocity(shooterMotor, 0.05);
         poseFuncs = components.poseFuncs;
